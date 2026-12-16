@@ -1,1 +1,98 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Performance Comparison</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <main>
+        <header>
+            <p class="eyebrow">AUTO PERFORMANCE LAB</p>
+            <h1>Car Performance Comparison</h1>
+            <p class="subtitle">Two cars. One side-by-side comparison. Free vehicle data.</p>
+        </header>
+        <form id="compareForm" novalidate>
+            <div class="container">
+                <section class="car">
+                    <h2>Car 1</h2>
+                    <div class="lookup">
+                        <label for="year1">Year</label>
+                        <input type="number" id="year1" placeholder="2017" min="1900" max="2100">
+                        <label for="make1">Make</label>
+                        <input id="make1" placeholder="Audi" maxlength="60">
+                        <label for="model1">Model</label>
+                        <input id="model1" placeholder="TT" maxlength="60">
+                        <button type="button" class="secondary search-button" id="search1">Find car</button>
+                        <label for="matches1">Select matching variant</label>
+                        <select id="matches1" disabled><option value="">Search first</option></select>
+                        <p class="note" id="lookupStatus1" role="status"></p>
+                    </div>
+                    <p class="note">Edit the specs below or enter them manually.</p>
+                    <label for="name1">Car name</label>
+                    <input type="text" id="name1" placeholder="2017 Audi TTS" maxlength="80" required>
+                    <label for="hp1">Horsepower (hp)</label>
+                    <input type="number" id="hp1" placeholder="370" min="1" max="5000" step="any" required>
+                    <label for="torque1">Torque (lb-ft)</label>
+                    <input type="number" id="torque1" placeholder="400" min="1" max="10000" step="any" required>
+                    <label for="weight1">Weight (lbs)</label>
+                    <input type="number" id="weight1" placeholder="3200" min="100" max="30000" step="any" required>
+                </section>
+                <section class="car">
+                    <h2>Car 2</h2>
+                    <div class="lookup">
+                        <label for="year2">Year</label>
+                        <input type="number" id="year2" placeholder="2017" min="1900" max="2100">
+                        <label for="make2">Make</label>
+                        <input id="make2" placeholder="Audi" maxlength="60">
+                        <label for="model2">Model</label>
+                        <input id="model2" placeholder="TT" maxlength="60">
+                        <button type="button" class="secondary search-button" id="search2">Find car</button>
+                        <label for="matches2">Select matching variant</label>
+                        <select id="matches2" disabled><option value="">Search first</option></select>
+                        <p class="note" id="lookupStatus2" role="status"></p>
+                    </div>
+                    <p class="note">Edit the specs below or enter them manually.</p>
+                    <label for="name2">Car name</label>
+                    <input type="text" id="name2" placeholder="BMW M240i" maxlength="80" required>
+                    <label for="hp2">Horsepower (hp)</label>
+                    <input type="number" id="hp2" placeholder="450" min="1" max="5000" step="any" required>
+                    <label for="torque2">Torque (lb-ft)</label>
+                    <input type="number" id="torque2" placeholder="480" min="1" max="10000" step="any" required>
+                    <label for="weight2">Weight (lbs)</label>
+                    <input type="number" id="weight2" placeholder="3900" min="100" max="30000" step="any" required>
+                </section>
+            </div>
+            <div class="actions">
+                <button type="submit" id="compareButton">Compare cars</button>
+                <button type="button" class="secondary" id="exampleButton">Load example</button>
+                <button type="reset" class="secondary">Reset</button>
+            </div>
+            <p id="error" role="alert" hidden></p>
+        </form>
+        <section id="results" aria-live="polite" hidden>
+            <p class="eyebrow">COMPARISON RESULTS</p>
+            <h2 id="winner"></h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th scope="col">Specification</th><th scope="col" id="resultName1"></th><th scope="col" id="resultName2"></th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">Horsepower (hp)</th><td id="resultHp1"></td><td id="resultHp2"></td></tr>
+                        <tr><th scope="row">Torque (lb-ft)</th><td id="resultTorque1"></td><td id="resultTorque2"></td></tr>
+                        <tr><th scope="row">Weight (lbs)</th><td id="resultWeight1"></td><td id="resultWeight2"></td></tr>
+                        <tr class="ratio-row"><th scope="row">HP per 1,000 lbs</th><td id="resultRatio1"></td><td id="resultRatio2"></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="chart" aria-hidden="true">
+                <div class="bar-label" id="barName1"></div><div class="track"><div class="bar" id="bar1"></div></div>
+                <div class="bar-label" id="barName2"></div><div class="track"><div class="bar second" id="bar2"></div></div>
+            </div>
+            <p class="note">Power-to-weight ratio = horsepower ÷ weight × 1,000. A higher ratio does not guarantee faster acceleration; traction, gearing and other factors matter.</p>
+        </section>
+        <footer>Use the same horsepower measurement type for both cars (wheel or crank horsepower). Vehicle data: <a href="https://github.com/gor3a/vehicle-makes-models">vehicle-makes-models</a> and <a href="https://www.autoevolution.com/">Autoevolution</a> (<a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>). Source database unchanged; torque and weight converted for display. Factory specifications may vary by market. Example values are illustrative.</footer>
+    </main>
+    <script src="/script.js"></script>
+</body>
+</html>
